@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Milan → Kandersteg → Geneva | June 7–13, 2026</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', serif;
+      background: #f9f7f4;
+      color: #2c2c2c;
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1a3a2a 0%, #2d5a3d 50%, #1a3a5c 100%);
+      color: white;
+      padding: 52px 40px 44px;
+      text-align: center;
+    }
+    header .label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 14px;
+    }
+    header h1 {
+      font-size: 2.8rem;
+      font-weight: normal;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 1.05rem;
+      opacity: 0.85;
+      font-style: italic;
+    }
+    .route-bar {
+      background: #2d5a3d;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 20px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+    .route-bar .city { font-weight: 600; font-size: 1rem; }
+    .route-bar .arrow { opacity: 0.6; font-size: 1.2rem; }
+    .summary-strip {
+      background: white;
+      border-bottom: 1px solid #e8e3dc;
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      flex-wrap: wrap;
+    }
+    .summary-strip .chip {
+      padding: 16px 28px;
+      text-align: center;
+      border-right: 1px solid #e8e3dc;
+      font-family: 'Helvetica Neue', sans-serif;
+    }
+    .summary-strip .chip:last-child { border-right: none; }
+    .summary-strip .chip .val {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #2d5a3d;
+      display: block;
+    }
+    .summary-strip .chip .lbl {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #888;
+    }
+    .container { max-width: 860px; margin: 0 auto; padding: 48px 24px; }
+    .section-title {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #888;
+      margin-bottom: 24px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e0dbd4;
+    }
+    .day-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+      margin-bottom: 24px;
+      overflow: hidden;
+      border: 1px solid #ece8e2;
+    }
+    .day-header {
+      display: flex;
+      align-items: stretch;
+      border-bottom: 1px solid #ece8e2;
+    }
+    .day-number {
+      background: #2d5a3d;
+      color: white;
+      padding: 16px 20px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-width: 70px;
+      text-align: center;
+    }
+    .day-number .num { font-size: 1.8rem; font-weight: 700; line-height: 1; }
+    .day-title-block {
+      padding: 14px 20px;
+      flex: 1;
+    }
+    .day-title-block h2 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #1a1a1a;
+      margin-bottom: 2px;
+    }
+    .day-title-block .subtitle {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.8rem;
+      color: #888;
+    }
+    .day-tag {
+      align-self: center;
+      margin-right: 16px;
+      background: #f0f7f2;
+      color: #2d5a3d;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid #c5dfc9;
+      white-space: nowrap;
+    }
+    .day-body { padding: 20px 24px 24px; }
+    .schedule {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+    .schedule li {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+    .schedule li .time {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.78rem;
+      color: #aaa;
+      min-width: 52px;
+      padding-top: 2px;
+    }
+    .schedule li .desc { flex: 1; }
+    .schedule li .desc strong { color: #1a3a2a; }
+    .tip-box {
+      background: #f5f9f6;
+      border-left: 3px solid #2d5a3d;
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.88rem;
+      color: #444;
+      margin-top: 14px;
+    }
+    .tip-box strong { color: #2d5a3d; }
+    .accom-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #faf8f5;
+      border: 1px solid #ece8e2;
+      border-radius: 7px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 0.88rem;
+    }
+    .accom-row .bed-icon { font-size: 1.2rem; }
+    .accom-row div { line-height: 1.5; }
+    .accom-row strong { color: #1a3a2a; }
+    .accom-row span { color: #777; font-size: 0.82rem; }
+    .train-banner {
+      background: linear-gradient(90deg, #1a3a5c, #2d5a8e);
+      color: white;
+      border-radius: 7px;
+      padding: 12px 16px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.88rem;
+      margin-top: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .train-banner .icon { font-size: 1.3rem; }
+    .train-banner div { line-height: 1.5; }
+    .train-banner strong { display: block; margin-bottom: 2px; }
+    .train-banner em { opacity: 0.8; font-style: normal; font-size: 0.82rem; }
+
+    /* ===== DAY OPTION TABS ===== */
+    .day-tabs {
+      display: flex;
+      align-items: center;
+      border-bottom: 2px solid #e8e3dc;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+    .day-tab-btn {
+      padding: 8px 18px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: #aaa;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: color 0.15s;
+      white-space: nowrap;
+    }
+    .day-tab-btn:hover { color: #2d5a3d; }
+    .day-tab-btn.active { color: #2d5a3d; border-bottom-color: #2d5a3d; }
+    .day-tab-note {
+      margin-left: auto;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.68rem;
+      color: #ccc;
+      padding-right: 4px;
+      white-space: nowrap;
+    }
+    .day-tab-pane { display: none; }
+    .day-tab-pane.active { display: block; }
+
+    /* ===== FLIGHT TIME INPUTS ===== */
+    .flight-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #ddf0e4;
+      flex-wrap: wrap;
+    }
+    .flight-row:last-of-type { border-bottom: none; }
+    .flight-row-label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.82rem;
+      color: #555;
+      flex: 1;
+      min-width: 160px;
+    }
+    .flight-row-label strong { color: #1a3a2a; display: block; margin-bottom: 2px; }
+    .flight-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .flight-controls label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.72rem;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+    .flight-time-input {
+      border: 1px solid #c5dfc9;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.88rem;
+      color: #222;
+      outline: none;
+      background: white;
+    }
+    .flight-time-input:focus { border-color: #2d5a3d; box-shadow: 0 0 0 2px rgba(45,90,61,0.12); }
+    .flight-airport-by {
+      background: white;
+      border: 1px solid #b8d9c0;
+      border-radius: 5px;
+      padding: 5px 11px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.78rem;
+      color: #666;
+      white-space: nowrap;
+    }
+    .flight-airport-by strong { color: #1a3a2a; font-size: 0.92rem; }
+    .flight-sublist {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #d5ecd9;
+    }
+
+    /* Tips & Logistics Section */
+    .logistics { margin-top: 48px; }
+    .logistics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+      margin-top: 4px;
+    }
+    .log-card {
+      background: white;
+      border: 1px solid #ece8e2;
+      border-radius: 10px;
+      padding: 20px;
+    }
+    .log-card h3 {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #2d5a3d;
+      margin-bottom: 10px;
+    }
+    .log-card ul { list-style: none; }
+    .log-card ul li {
+      font-size: 0.88rem;
+      padding: 5px 0;
+      border-bottom: 1px solid #f2ede8;
+      color: #444;
+    }
+    .log-card ul li:last-child { border-bottom: none; }
+    .log-card ul li::before { content: "→ "; color: #2d5a3d; font-size: 0.75rem; }
+
+    footer {
+      text-align: center;
+      padding: 32px 20px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.78rem;
+      color: #bbb;
+      border-top: 1px solid #e8e3dc;
+      margin-top: 24px;
+    }
+
+    a { color: #2d5a3d; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .book-btn {
+      display: inline-block;
+      background: #2d5a3d;
+      color: white !important;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-left: 7px;
+      vertical-align: middle;
+      text-decoration: none !important;
+      white-space: nowrap;
+    }
+    .book-btn:hover { background: #1a3a2a; }
+    .yt-btn {
+      display: inline-block;
+      background: #cc0000;
+      color: white !important;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.5px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-left: 7px;
+      vertical-align: middle;
+      text-decoration: none !important;
+      white-space: nowrap;
+    }
+    .yt-btn:hover { background: #990000; }
+    .links-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .links-grid a {
+      background: #f0f7f2;
+      border: 1px solid #c5dfc9;
+      border-radius: 5px;
+      padding: 5px 11px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.8rem;
+      color: #1a3a2a;
+    }
+    .links-grid a:hover { background: #dff0e4; text-decoration: none; }
+    .links-grid a.yt { background: #fff0f0; border-color: #ffb3b3; color: #990000; }
+    .links-grid a.yt:hover { background: #ffe0e0; }
+    .accom-row a { color: #2d5a3d; font-weight: 600; }
+    .train-banner a { color: #a8d8b9; }
+    .train-banner a:hover { color: white; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.9rem; }
+      .summary-strip .chip { padding: 12px 16px; }
+      .day-number .num { font-size: 1.4rem; }
+    }
+
+    /* ===== COST ESTIMATOR PANEL ===== */
+    @media (min-width: 1120px) {
+      body { padding-right: 306px; }
+    }
+    .estimator-panel {
+      position: fixed;
+      top: 0; right: 0;
+      width: 296px;
+      height: 100vh;
+      background: #fff;
+      border-left: 1px solid #ddd;
+      box-shadow: -3px 0 16px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      z-index: 1000;
+      transition: transform 0.3s ease;
+    }
+    @media (max-width: 1119px) {
+      .estimator-panel {
+        transform: translateX(100%);
+        width: 310px;
+      }
+      .estimator-panel.open { transform: translateX(0); }
+    }
+    .estimator-header {
+      background: #1a3a2a;
+      color: white;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .estimator-header .est-title { font-size: 0.88rem; }
+    .estimator-close {
+      background: none; border: none; color: white;
+      font-size: 1rem; cursor: pointer; padding: 2px 6px;
+      border-radius: 3px; line-height: 1;
+    }
+    .estimator-close:hover { background: rgba(255,255,255,0.2); }
+    .estimator-body {
+      overflow-y: auto;
+      flex: 1;
+      padding: 0 0 20px;
+    }
+    .est-section {
+      padding: 10px 14px 10px;
+      border-bottom: 1px solid #f0ece7;
+    }
+    .est-label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #2d5a3d;
+      margin-bottom: 7px;
+    }
+    .est-radio {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.8rem;
+      color: #333;
+      padding: 4px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.15s;
+      gap: 6px;
+    }
+    .est-radio:hover { background: #f5f9f6; }
+    .est-radio input[type="radio"] { accent-color: #2d5a3d; flex-shrink: 0; }
+    .est-radio .label-text { flex: 1; }
+    .est-radio .price-tag {
+      font-size: 0.75rem;
+      color: #888;
+      white-space: nowrap;
+    }
+    .est-input-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .est-currency {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.95rem;
+      color: #555;
+      font-weight: 600;
+    }
+    .est-input-row input[type="number"] {
+      width: 100%;
+      border: 1px solid #d5d0cb;
+      border-radius: 5px;
+      padding: 6px 10px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.88rem;
+      color: #222;
+      outline: none;
+    }
+    .est-input-row input[type="number"]:focus { border-color: #2d5a3d; }
+    .est-results {
+      margin: 12px 14px 0;
+      background: #f5f9f6;
+      border: 1px solid #c5dfc9;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .est-breakdown {
+      padding: 10px 12px 6px;
+      border-bottom: 1px solid #c5dfc9;
+    }
+    .est-line {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.78rem;
+      color: #555;
+      padding: 3px 0;
+    }
+    .est-line span:last-child { font-weight: 600; color: #333; }
+    .est-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px 8px;
+      border-bottom: 1px solid #c5dfc9;
+    }
+    .est-total-label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #2d5a3d;
+    }
+    .est-total-value {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1a3a2a;
+    }
+    .est-group-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px 10px;
+      background: #1a3a2a;
+      border-radius: 0 0 7px 7px;
+    }
+    .est-group-label {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.75);
+    }
+    .est-group-value {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #a8d8b9;
+    }
+    .est-note {
+      margin: 10px 14px 0;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.7rem;
+      color: #aaa;
+      line-height: 1.5;
+    }
+    .est-food-note {
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.72rem;
+      color: #888;
+      margin-top: 4px;
+      padding: 0 6px;
+    }
+    /* Toggle button (mobile) */
+    .estimator-toggle {
+      display: none;
+      position: fixed;
+      bottom: 20px; right: 20px;
+      background: #1a3a2a;
+      color: white;
+      border: none;
+      border-radius: 28px;
+      padding: 12px 20px;
+      font-family: 'Helvetica Neue', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+      z-index: 999;
+      letter-spacing: 0.3px;
+    }
+    .estimator-toggle:hover { background: #2d5a3d; }
+    @media (max-width: 1119px) {
+      .estimator-toggle { display: block; }
+    }
+    .est-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.3);
+      z-index: 999;
+    }
+    @media (max-width: 1119px) {
+      .est-overlay.active { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Mobile overlay backdrop -->
+<div class="est-overlay" id="estOverlay" onclick="toggleEstimator()"></div>
+
+<!-- Mobile toggle button -->
+<button class="estimator-toggle" id="estimatorToggle" onclick="toggleEstimator()">💰 Cost Estimator</button>
+
+<!-- ===== COST ESTIMATOR PANEL ===== -->
+<div class="estimator-panel" id="estimatorPanel">
+  <div class="estimator-header">
+    <span class="est-title">💰 Trip Cost Estimator</span>
+    <button class="estimator-close" onclick="toggleEstimator()" title="Close">✕</button>
+  </div>
+  <div class="estimator-body">
+
+    <!-- Flights -->
+    <div class="est-section">
+      <div class="est-label">✈ Flights — per person</div>
+      <div class="est-input-row">
+        <span class="est-currency">$</span>
+        <input type="number" id="flightCost" placeholder="e.g. 800" min="0" oninput="calculate()" />
+      </div>
+    </div>
+
+    <!-- Milan Accommodation -->
+    <div class="est-section">
+      <div class="est-label">🛏 Milan · 2 nights</div>
+      <label class="est-radio">
+        <input type="radio" name="milan" value="30" checked onchange="calculate()" />
+        <span class="label-text">Hostel dorm</span><span class="price-tag">~$30/night</span>
+      </label>
+      <label class="est-radio">
+        <input type="radio" name="milan" value="60" onchange="calculate()" />
+        <span class="label-text">Private room</span><span class="price-tag">~$60/night</span>
+      </label>
+      <label class="est-radio">
+        <input type="radio" name="milan" value="100" onchange="calculate()" />
+        <span class="label-text">Budget hotel</span><span class="price-tag">~$100/night</span>
+      </label>
+    </div>
+
+    <!-- Kandersteg Accommodation -->
+    <div class="est-section">
+      <div class="est-label">🛏 Kandersteg · 2 nights</div>
+      <label class="est-radio">
+        <input type="radio" name="kandersteg" value="33" checked onchange="calculate()" />
+        <span class="label-text">KISC dorm</span><span class="price-tag">~$33/night</span>
+      </label>
+      <label class="est-radio">
+        <input type="radio" name="kandersteg" value="100" onchange="calculate()" />
+        <span class="label-text">Private room</span><span class="price-tag">~$100/night</span>
+      </label>
+    </div>
+
+    <!-- Interlaken Accommodation -->
+    <div class="est-section">
+      <div class="est-label">🛏 Interlaken · 1 night</div>
+      <label class="est-radio">
+        <input type="radio" name="interlaken" value="35" checked onchange="calculate()" />
+        <span class="label-text">Hostel dorm</span><span class="price-tag">~$35/night</span>
+      </label>
+      <label class="est-radio">
+        <input type="radio" name="interlaken" value="70" onchange="calculate()" />
+        <span class="label-text">Private room</span><span class="price-tag">~$70/night</span>
+      </label>
+    </div>
+
+    <!-- Geneva Accommodation -->
+    <div class="est-section">
+      <div class="est-label">🛏 Geneva · 2 nights</div>
+      <label class="est-radio">
+        <input type="radio" name="geneva" value="42" checked onchange="calculate()" />
+        <span class="label-text">Hostel dorm</span><span class="price-tag">~$42/night</span>
+      </label>
+      <label class="est-radio">
+        <input type="radio" name="geneva" value="82" onchange="calculate()" />
+        <span class="label-text">Private room</span><span class="price-tag">~$82/night</span>
+      </label>
+    </div>
+
+    <!-- Food -->
+    <div class="est-section">
+      <div class="est-label">🍽 Food · per day × 7 days</div>
+      <label class="est-radio">
+        <input type="radio" name="food" value="25" checked onchange="calculate()" />
+        <span class="label-text">Budget</span><span class="price-tag">~$25/day</span>
+      </label>
+      <label class="est-radio">
+        <input type="radio" name="food" value="45" onchange="calculate()" />
+        <span class="label-text">Mid-range</span><span class="price-tag">~$45/day</span>
+      </label>
+      <label class="est-radio">
+        <input type="radio" name="food" value="70" onchange="calculate()" />
+        <span class="label-text">Splurge</span><span class="price-tag">~$70/day</span>
+      </label>
+      <div class="est-food-note">Budget = groceries + street food · Mid = mix of cafés &amp; restaurants · Splurge = sit-down meals</div>
+    </div>
+
+    <!-- Transport -->
+    <div class="est-section">
+      <div class="est-label">🚂 Swiss Transport</div>
+      <label class="est-radio">
+        <input type="radio" name="transport" value="150" checked onchange="calculate()" />
+        <span class="label-text">Individual tickets</span><span class="price-tag">~$150</span>
+      </label>
+      <label class="est-radio">
+        <input type="radio" name="transport" value="260" onchange="calculate()" />
+        <span class="label-text">Travel Pass 4-day</span><span class="price-tag">~$260</span>
+      </label>
+      <label class="est-radio">
+        <input type="radio" name="transport" value="450" onchange="calculate()" />
+        <span class="label-text">Travel Pass 8-day</span><span class="price-tag">~$450</span>
+      </label>
+    </div>
+
+    <!-- Activities -->
+    <div class="est-section">
+      <div class="est-label">🎟 Activities</div>
+      <label class="est-radio">
+        <input type="radio" name="activities" value="60" checked onchange="calculate()" />
+        <span class="label-text">Essential only</span><span class="price-tag">~$60</span>
+      </label>
+      <label class="est-radio">
+        <input type="radio" name="activities" value="110" onchange="calculate()" />
+        <span class="label-text">Most activities</span><span class="price-tag">~$110</span>
+      </label>
+      <label class="est-radio">
+        <input type="radio" name="activities" value="160" onchange="calculate()" />
+        <span class="label-text">All in</span><span class="price-tag">~$160</span>
+      </label>
+    </div>
+
+    <!-- Results -->
+    <div class="est-results">
+      <div class="est-breakdown">
+        <div class="est-line"><span>✈ Flights</span><span id="r-flights">—</span></div>
+        <div class="est-line"><span>🛏 Accommodation</span><span id="r-accom">$0</span></div>
+        <div class="est-line"><span>🍽 Food (7 days)</span><span id="r-food">$0</span></div>
+        <div class="est-line"><span>🚂 Transport</span><span id="r-transport">$0</span></div>
+        <div class="est-line"><span>🎟 Activities</span><span id="r-activities">$0</span></div>
+      </div>
+      <div class="est-total-row">
+        <div class="est-total-label">Per Person</div>
+        <div class="est-total-value" id="r-total">$0</div>
+      </div>
+      <div class="est-group-row">
+        <div class="est-group-label">Group of 6</div>
+        <div class="est-group-value" id="r-group">$0</div>
+      </div>
+    </div>
+
+    <div class="est-note">Estimates in USD. CHF ≈ $1.10 · EUR ≈ $1.08. Excludes tips, souvenirs &amp; personal spending.</div>
+
+  </div><!-- /estimator-body -->
+</div><!-- /estimator-panel -->
+
+<header>
+  <div class="label">June 7–13, 2026 &nbsp;·&nbsp; 6 Nights &nbsp;·&nbsp; 6 Travelers</div>
+  <h1>Milan → Alps → Geneva</h1>
+  <p>City culture, Alpine peaks, and the most scenic trains in Europe</p>
+</header>
+
+<div class="route-bar">
+  <span class="city">✈ Milan</span>
+  <span class="arrow">→</span>
+  <span>Como / Lugano</span>
+  <span class="arrow">→</span>
+  <span>Kandersteg</span>
+  <span class="arrow">→</span>
+  <span>Interlaken</span>
+  <span class="arrow">→</span>
+  <span>Montreux</span>
+  <span class="arrow">→</span>
+  <span class="city">Geneva ✈</span>
+</div>
+
+<div class="summary-strip">
+  <div class="chip"><span class="val">7</span><span class="lbl">Days</span></div>
+  <div class="chip"><span class="val">6</span><span class="lbl">Travelers</span></div>
+  <div class="chip"><span class="val">3</span><span class="lbl">Countries</span></div>
+  <div class="chip"><span class="val">4</span><span class="lbl">Scenic Trains</span></div>
+  <div class="chip"><span class="val">1</span><span class="lbl">Alpine Hike</span></div>
+  <div class="chip"><span class="val">1</span><span class="lbl">Waterfall Valley</span></div>
+  <div class="chip"><span class="val">1</span><span class="lbl">Mountain Coaster</span></div>
+</div>
+
+<!-- ===== ITINERARY ===== -->
+<div class="container">
+  <div class="section-title">Day-by-Day Itinerary</div>
+
+  <!-- DAY 1 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number"><span class="num">1</span><span>Sun</span></div>
+      <div class="day-title-block">
+        <h2>Arrive in Milan</h2>
+        <div class="subtitle">June 7 · Italy · Arrival & First Night</div>
+      </div>
+      <div class="day-tag">🇮🇹 Milan</div>
+    </div>
+    <div class="day-body">
+      <ul class="schedule">
+        <li><span class="time">~1:30 PM</span><span class="desc"><strong>Arrive at MXP</strong> (overnight BOS flight departs June 6 at 11 PM, lands ~1:30–2:00 PM CET). Take the <strong>Malpensa Express</strong> (~40 min, €13) to Milan Centrale. Check into hostel, drop bags — you'll be there by ~3:00 PM.</span></li>
+        <li><span class="time">Evening</span><span class="desc"><strong>Navigli district</strong> — Milan's canal neighborhood. Walk the canals, aperitivo hour (6–9pm, drinks + free snacks at nearly every bar), and dinner at a trattoria. Budget ~€15–20pp for dinner.</span></li>
+        <li><span class="time">Night</span><span class="desc">Early night — jet lag is real after an overnight flight. Tomorrow is a full city day.</span></li>
+      </ul>
+      <div class="accom-row">
+        <div class="bed-icon">🛏</div>
+        <div>
+          <a href="https://www.booking.com/hotel/it/ostello-bello-grande.html" target="_blank"><strong>Ostello Bello Grande</strong></a> — Via Lepetit 33, near Milano Centrale<br/>
+          <span>Top-rated party hostel with rooftop bar, free breakfast, mixed dorms from ~€28/night. Book well in advance for summer.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number"><span class="num">2</span><span>Mon</span></div>
+      <div class="day-title-block">
+        <h2>Milan City Day</h2>
+        <div class="subtitle">June 8 · Italy · Art, Architecture & Food</div>
+      </div>
+      <div class="day-tag">🇮🇹 Milan</div>
+    </div>
+    <div class="day-body">
+      <ul class="schedule">
+        <li><span class="time">Morning</span><span class="desc"><strong>Duomo di Milano</strong> — climb to the rooftop terraces for panoramic views (book tickets online to skip queues, ~€13 rooftop access). Explore the <strong>Galleria Vittorio Emanuele II</strong> next door.</span></li>
+        <li><span class="time">Midday</span><span class="desc"><strong>Brera neighborhood</strong> — cobblestone streets, independent cafés, Pinacoteca di Brera art museum (optional, ~€15). Lunch at a local spot.</span></li>
+        <li><span class="time">Afternoon</span><span class="desc"><strong>The Last Supper</strong> (Santa Maria delle Grazie) — must book weeks ahead, only 30 people allowed per 15-min slot. ~€15pp. Alternatively, Castello Sforzesco (free) and Parco Sempione. <a href="https://cenacolovinciano.org/en/" target="_blank" class="book-btn">Book Tickets</a></span></li>
+        <li><span class="time">Evening</span><span class="desc">Dinner in Isola or Porta Garibaldi — more neighborhood vibe, less touristy. Pack bags tonight for an early departure tomorrow.</span></li>
+      </ul>
+      <div class="tip-box"><strong>Tip:</strong> Milan's public transit (ATM) day pass is €7. Covers metro, trams, and buses — worth it for a full city day.</div>
+      <div class="accom-row">
+        <div class="bed-icon">🛏</div>
+        <div><strong>Ostello Bello Grande</strong> — Night 2<br/><span>Same hostel. You're leaving early tomorrow so ask about luggage storage.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number"><span class="num">3</span><span>Tue</span></div>
+      <div class="day-title-block">
+        <h2>Milan → Locarno → Kandersteg</h2>
+        <div class="subtitle">June 9 · Italy / Switzerland · Scenic Rail Day</div>
+      </div>
+      <div class="day-tag">🚂 Train Day</div>
+    </div>
+    <div class="day-body">
+      <ul class="schedule">
+        <li><span class="time">7:30 AM</span><span class="desc"><strong>Train: Milan Centrale → Locarno</strong> (~1h 45min, direct or 1 change at Bellinzona). Arrive into Swiss Italian-speaking Ticino canton.</span></li>
+        <li><span class="time">9:30 AM</span><span class="desc"><strong>Centovalli Railway</strong> (Locarno → Domodossola) — one of Switzerland's most stunning narrow-gauge rail lines. Cuts through 100 valleys, over viaducts, past waterfalls. ~1h 50min. This is not to be missed. <a href="https://www.vigezzinacentovalli.com/en/" target="_blank" class="book-btn">Book Tickets</a> <a href="https://www.youtube.com/results?search_query=centovalli+railway+train+ride+scenic" target="_blank" class="yt-btn">▶ Watch</a></span></li>
+        <li><span class="time">11:30 AM</span><span class="desc"><strong>Domodossola → Brig</strong> — short train through the Italian Alps toward the Swiss border, entering the Valais.</span></li>
+        <li><span class="time">1:00 PM</span><span class="desc">Lunch in <strong>Brig</strong>, a compact Swiss junction town at the foot of the Simplon Pass. Worth a 45-min stroll around the baroque Stockalper Palace.</span></li>
+        <li><span class="time">2:30 PM</span><span class="desc"><strong>BLS train: Brig → Kandersteg</strong> via the Lötschberg line (~1 hr). The train climbs dramatically through the Bernese Alps before arriving at Kandersteg's quiet valley floor.</span></li>
+        <li><span class="time">3:30 PM</span><span class="desc">Check into hostel. Explore Kandersteg village. Early dinner — it's a small mountain town, most kitchens close by 8:30pm. Rest up for tomorrow's hike.</span></li>
+      </ul>
+      <div class="train-banner">
+        <div class="icon">🚞</div>
+        <div>
+          <strong>Centovalli Railway — Don't Miss It</strong>
+          <em>Operated by FART/SFT, this narrow-gauge line is one of Switzerland's hidden gems. Sit on the right side heading west for the best views. Swiss Travel Pass valid.</em>
+          <br/><a href="https://www.vigezzinacentovalli.com/en/" target="_blank">vigezzinacentovalli.com</a> &nbsp;·&nbsp; <a href="https://www.sbb.ch/en" target="_blank">Book via SBB</a>
+        </div>
+      </div>
+      <div class="accom-row">
+        <div class="bed-icon">🛏</div>
+        <div>
+          <a href="https://www.kisc.ch/booking" target="_blank"><strong>Kandersteg International Scout Centre (KISC)</strong></a><br/>
+          <span>Incredibly affordable, open to all (not just scouts), dorms from ~CHF 30/night. Stunning location at the valley's edge. Alternatively: <a href="https://www.alfasoleil.ch" target="_blank"><strong>Hotel Alfa Soleil</strong></a> for private rooms (~CHF 80–100pp/night).</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 4 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number"><span class="num">4</span><span>Wed</span></div>
+      <div class="day-title-block">
+        <h2>Gondola Up · Hike · Mountain Coaster Down</h2>
+        <div class="subtitle">June 10 · Switzerland · The Hike of the Trip</div>
+      </div>
+      <div class="day-tag">🏔 Kandersteg</div>
+    </div>
+    <div class="day-body">
+      <ul class="schedule">
+        <li><span class="time">8:00 AM</span><span class="desc"><strong>Breakfast</strong> at hostel or grab supplies at the village Co-op for a packed lunch. Start early — gondola lines build up by 10am on summer days.</span></li>
+        <li><span class="time">9:00 AM</span><span class="desc">🚡 <strong>Gondola ride up to Oeschinensee</strong> — buy a <em>one-way ascent</em> ticket (~CHF 10–12pp) since you'll be taking the mountain coaster down. The gondola climbs 450m in minutes, depositing you at 1,578m above a jaw-dropping turquoise lake ringed by sheer limestone cliffs. The view from the top station alone is worth the ride. <a href="https://www.oeschinensee.ch/en/" target="_blank" class="book-btn">Book Gondola</a> <a href="https://www.youtube.com/results?search_query=oeschinensee+lake+hike+kandersteg" target="_blank" class="yt-btn">▶ Watch</a></span></li>
+        <li><span class="time">10:00 AM</span><span class="desc">🥾 <strong>Hike the lake loop</strong> (3.5 km, ~1.5 hrs, easy terrain). Follow the eastern shore for the best mirror reflections of the Blüemlisalp massif. Midway, a small beach area is ideal for a glacial swim — the water is brilliantly clear and bracingly cold. Don't skip it.</span></li>
+        <li><span class="time">11:30 AM</span><span class="desc">🥾 <strong>Optional ridge extension:</strong> From the far end of the lake, a steeper trail climbs to the <strong>Heuberg viewpoint</strong> (+400m gain, ~1.5 hrs extra) with aerial views of the lake below and the full Bernese Alps panorama. Best for the fittest in the group — others can relax lakeside.</span></li>
+        <li><span class="time">1:00 PM</span><span class="desc">Lunch at <strong>Bergrestaurant Oeschinensee</strong> right on the shore — rösti, pasta, and hot drinks with the best view of any restaurant in the valley. CHF 18–28 for a hot meal. Or picnic on the grass with supplies from the morning.</span></li>
+        <li><span class="time">2:30 PM</span><span class="desc">🛷 <strong>Mountain coaster descent</strong> — the highlight finish. The <strong>Oeschinensee Rodelbahn</strong> (summer toboggan run) drops ~400m back down to the valley floor on a winding track carved into the mountainside. Riders control their own speed via a hand brake. Fast, fun, and open to all ages — about 5–7 minutes of pure downhill. ~CHF 7–9pp per ride. Queue early as it gets busy after 2pm. <a href="https://www.youtube.com/results?search_query=oeschinensee+rodelbahn+mountain+coaster" target="_blank" class="yt-btn">▶ Watch</a></span></li>
+        <li><span class="time">3:30 PM</span><span class="desc">Walk back into Kandersteg village (~10 min). Ice cream at the Co-op or a café. Golden hour in the valley is outstanding — the limestone walls glow orange.</span></li>
+        <li><span class="time">Evening</span><span class="desc">Dinner at <strong>Restaurant zur Post</strong> or <strong>Hotel Victoria</strong> — local rösti and raclette are the moves here. Celebrate a very good day.</span></li>
+      </ul>
+      <div class="tip-box">
+        <strong>🎟 Ticket tip:</strong> Buy a <em>one-way gondola ticket up only</em> (not roundtrip) — the mountain coaster is your descent and is a separate ticket (~CHF 7–9). Combined it's roughly the same price as a gondola roundtrip but far more fun. <a href="https://www.oeschinensee.ch/en/" target="_blank">→ oeschinensee.ch</a><br/><br/>
+        <strong>🛷 Coaster tip:</strong> The Rodelbahn has a minimum height of ~90cm. Riders can go solo or with a small child in front. The track is entirely open-air — don't go in heavy rain. Check conditions at <a href="https://www.oeschinensee.ch/en/" target="_blank">oeschinensee.ch</a> on the morning.<br/><br/>
+        <strong>🏊 Swim tip:</strong> The lake is fed by glacial meltwater — 10–14°C even in August. The beach area near the gondola upper station is the best spot. Bring a towel and a sense of adventure.
+      </div>
+      <div class="accom-row">
+        <div class="bed-icon">🛏</div>
+        <div><a href="https://www.kisc.ch/booking" target="_blank"><strong>Kandersteg International Scout Centre</strong></a> — Night 2<br/><span>Same accommodation. No need to repack tonight.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DAY 5 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number"><span class="num">5</span><span>Thu</span></div>
+      <div class="day-title-block">
+        <h2>Lauterbrunnen Valley</h2>
+        <div class="subtitle">June 11 · Switzerland · Waterfalls, Cliffs & the Classic Alpine Valley</div>
+      </div>
+      <div class="day-tag">💧 Lauterbrunnen</div>
+    </div>
+    <div class="day-body">
+
+      <div class="day-tabs">
+        <button class="day-tab-btn active" data-tab="a" onclick="switchTab('d5','a',this)">🏔 Option A · Stay Interlaken</button>
+        <button class="day-tab-btn" data-tab="b" onclick="switchTab('d5','b',this)">🏛 Option B · Stay Bern</button>
+        <span class="day-tab-note">⇄ links with Day 6</span>
+      </div>
+
+      <!-- DAY 5 · OPTION A: Stay Interlaken -->
+      <div id="d5-a" class="day-tab-pane active">
+        <ul class="schedule">
+          <li><span class="time">Morning</span><span class="desc">Leisurely check-out from Kandersteg — no early alarm needed today. Grab breakfast and pack up at your own pace. Optional: a short stroll to the village church and river before leaving.</span></li>
+          <li><span class="time">10:00 AM</span><span class="desc"><strong>Train: Kandersteg → Spiez → Interlaken Ost</strong> (~45 min). Optional: hop off for 45 min in <strong>Thun</strong> — medieval castle on a hill, arcaded Old Town, and the Aare river flowing a deep aquamarine through the center. Worth a quick wander if the group has energy.</span></li>
+          <li><span class="time">12:00 PM</span><span class="desc">Drop bags at the Interlaken hostel. Grab a quick lunch near the station.</span></li>
+          <li><span class="time">1:00 PM</span><span class="desc"><strong>Train: Interlaken Ost → Lauterbrunnen</strong> (20 min, ~CHF 8 each way). Arrive into one of the most dramatic valleys in Europe — sheer 300m limestone walls on both sides, 72 waterfalls pouring off the cliffs. <a href="https://www.youtube.com/results?search_query=lauterbrunnen+valley+switzerland+waterfalls" target="_blank" class="yt-btn">▶ Watch</a></span></li>
+          <li><span class="time">1:30 PM</span><span class="desc">💧 <strong>Staubbach Falls</strong> — the iconic 297m free-falling waterfall right at the edge of the village. Free to view; a short trail leads to a cave behind the falls. One of the tallest in Europe and completely unmissable.</span></li>
+          <li><span class="time">2:30 PM</span><span class="desc">💧 <strong>Trümmelbach Falls</strong> (optional, ~2km walk or bus from village) — ten glacial waterfalls thundering inside the mountain, accessible via tunnels and lifts carved into the rock. CHF 14pp, genuinely spectacular and unlike anything else on the trip. <a href="https://www.truemmelbach.ch/en/" target="_blank" class="book-btn">Trümmelbach Info</a></span></li>
+          <li><span class="time">4:30 PM</span><span class="desc"><strong>Valley floor walk</strong> — the flat path from Lauterbrunnen village toward Stechelberg (4 km one way) runs through meadows with waterfalls dropping on both sides. No elevation gain. Take it as far as the group feels like, then catch the PostBus back.</span></li>
+          <li><span class="time">6:30 PM</span><span class="desc"><strong>Train back to Interlaken</strong>. Check into hostel, freshen up. Dinner on the <strong>Höheweg</strong> promenade — the Jungfrau, Mönch, and Eiger fill the southern horizon at golden hour.</span></li>
+        </ul>
+        <div class="tip-box">
+          <strong>💧 What makes Lauterbrunnen different from Kandersteg:</strong> Where Oeschinensee is intimate and enclosed — a hidden lake, quiet and turquoise — Lauterbrunnen is vast and theatrical. The valley is wide open, the walls are vertical, and water is everywhere. The two days form a perfect contrast of Alpine moods.<br/><br/>
+          <strong>🚡 Optional upgrade:</strong> From Lauterbrunnen, a cable car runs to <strong>Mürren</strong> (CHF 18 roundtrip), a car-free village perched on a clifftop with panoramic views of the Eiger. Only worth it if the group has the energy — but the view from up there is stunning.<br/><br/>
+          <strong>🏰 Thun quick stop:</strong> If stopping in Thun, <a href="https://schlossthun.ch/en/" target="_blank">Thun Castle</a> (CHF 8) has sweeping views over the lake and Alps — worth 30 min if you have it.
+        </div>
+        <div class="accom-row">
+          <div class="bed-icon">🛏</div>
+          <div>
+            <a href="https://www.booking.com/hotel/ch/backpackers-villa-sonnenhof.html" target="_blank"><strong>Backpackers Villa Sonnenhof</strong></a> — Alpenstrasse 16, Interlaken<br/>
+            <span>Mountain-view terrace, dorms from ~CHF 35/night. Alternative: <a href="https://happy-inn.com/en/hostel/" target="_blank"><strong>Happy Inn Lodge</strong></a> (~CHF 30 dorms).</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 5 · OPTION B: Stay Bern -->
+      <div id="d5-b" class="day-tab-pane">
+        <ul class="schedule">
+          <li><span class="time">Morning</span><span class="desc">Leisurely check-out from Kandersteg. Pack everything — you'll be heading to Bern tonight, not Interlaken.</span></li>
+          <li><span class="time">10:00 AM</span><span class="desc"><strong>Train: Kandersteg → Spiez → Interlaken Ost</strong> (~45 min). <strong>Do not check in anywhere</strong> — use the <strong>left-luggage lockers at Interlaken Ost station</strong> (~CHF 5–8/day, platform level) and head straight to Lauterbrunnen light.</span></li>
+          <li><span class="time">11:00 AM</span><span class="desc"><strong>Train: Interlaken Ost → Lauterbrunnen</strong> (20 min, ~CHF 8 each way). Arrive into one of the most dramatic valleys in Europe — sheer 300m limestone walls, 72 waterfalls. <a href="https://www.youtube.com/results?search_query=lauterbrunnen+valley+switzerland+waterfalls" target="_blank" class="yt-btn">▶ Watch</a></span></li>
+          <li><span class="time">11:30 AM</span><span class="desc">💧 <strong>Staubbach Falls</strong> — the iconic 297m free-falling waterfall. Free; short trail leads behind the falls.</span></li>
+          <li><span class="time">12:30 PM</span><span class="desc">Lunch in the village. Pick up supplies for the afternoon walk.</span></li>
+          <li><span class="time">1:30 PM</span><span class="desc">💧 <strong>Trümmelbach Falls</strong> (optional, ~2km walk or bus) — CHF 14pp, ten glacial waterfalls thundering inside the mountain. <a href="https://www.truemmelbach.ch/en/" target="_blank" class="book-btn">Trümmelbach Info</a></span></li>
+          <li><span class="time">3:30 PM</span><span class="desc"><strong>Valley floor walk</strong> toward Stechelberg — flat meadow path with waterfalls on both sides. PostBus back when ready.</span></li>
+          <li><span class="time">5:00 PM</span><span class="desc">Train back to <strong>Interlaken Ost</strong>. Retrieve bags from lockers.</span></li>
+          <li><span class="time">5:30 PM</span><span class="desc"><strong>Train: Interlaken Ost → Bern</strong> (~55 min direct). Arrive Bern ~6:25 PM.</span></li>
+          <li><span class="time">6:30 PM</span><span class="desc">Check into <strong>Bern Backpackers / Hotel Glocke</strong>. Head out for an evening stroll through the arcaded UNESCO Old Town — the Zytglogge glows at dusk, the Kramgasse arcades are beautiful at night. Dinner at a local Beiz (Swiss tavern).</span></li>
+        </ul>
+        <div class="tip-box">
+          <strong>🎒 Bag strategy:</strong> Use left-luggage lockers at Interlaken Ost (~CHF 5–8, platform level) — no need to check into any hostel here. Collect bags on the way back and head straight to Bern. Saves the whole hostel drop-off detour.<br/><br/>
+          <strong>🌆 Bern evening:</strong> Bern's sandstone Old Town is compact and very walkable. The Lauben (covered arcades) stretch for 6 km through the city center — the longest covered shopping promenade in Europe. The evening light on the old buildings is exceptional.
+        </div>
+        <div class="accom-row">
+          <div class="bed-icon">🛏</div>
+          <div>
+            <a href="https://www.booking.com/hotel/ch/bern-backpackers-glocke.html" target="_blank"><strong>Bern Backpackers / Hotel Glocke</strong></a> — Rathausgasse 75<br/>
+            <span>Heart of the Old Town, dorms from ~CHF 40/night. The Zytglogge is a 3-minute walk — perfectly positioned for tomorrow's sights.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DAY 6 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number"><span class="num">6</span><span>Fri</span></div>
+      <div class="day-title-block">
+        <h2>GoldenPass Express  ·  or  · Bern → Geneva</h2>
+        <div class="subtitle">June 12 · Switzerland · Two Routes to Geneva</div>
+      </div>
+      <div class="day-tag">🚂 To Geneva</div>
+    </div>
+    <div class="day-body">
+
+      <div class="day-tabs">
+        <button class="day-tab-btn active" data-tab="a" onclick="switchTab('d6','a',this)">🚂 Option A · GoldenPass Express</button>
+        <button class="day-tab-btn" data-tab="b" onclick="switchTab('d6','b',this)">🏛 Option B · Bern → Geneva</button>
+        <span class="day-tab-note">⇄ links with Day 5</span>
+      </div>
+
+      <!-- DAY 6 · OPTION A: GoldenPass Express -->
+      <div id="d6-a" class="day-tab-pane active">
+        <ul class="schedule">
+          <li><span class="time">9:00 AM</span><span class="desc">Check out of Interlaken hostel. Grab breakfast at the station bakery.</span></li>
+          <li><span class="time">9:30 AM</span><span class="desc"><strong>GoldenPass Panoramic Express: Interlaken → Montreux</strong> (~3 hrs). The crown jewel of the trip's train rides. The route climbs from Interlaken, through Zweisimmen, into the Pays-d'Enhaut, passing chocolate-box villages and <strong>Gstaad</strong>, then descending through the Vaud wine terraces above Lake Geneva. Panoramic windows throughout. <a href="https://www.gpx.swiss/en/" target="_blank" class="book-btn">Book GPX</a> <a href="https://www.youtube.com/results?search_query=goldenpass+express+scenic+train+switzerland+interlaken+montreux" target="_blank" class="yt-btn">▶ Watch</a></span></li>
+          <li><span class="time">12:30 PM</span><span class="desc"><strong>Montreux</strong> — arrive at the lakeside Riviera. Walk the famous flower promenade along Lake Geneva. Visit <a href="https://www.chillon.ch/en/" target="_blank"><strong>Château de Chillon</strong></a> (CHF 13pp, ~1.5km walk or boat from Montreux), one of the best-preserved medieval castles in Europe.</span></li>
+          <li><span class="time">4:00 PM</span><span class="desc">Train or boat from Montreux to Geneva (~1 hr by train). Boat is slower but passes the Lavaux UNESCO vineyard terraces.</span></li>
+          <li><span class="time">6:00 PM</span><span class="desc">Check into Geneva hostel. Explore the Old Town (Vieille Ville) in the evening — narrow streets, great wine bars.</span></li>
+        </ul>
+        <div class="train-banner">
+          <div class="icon">🏔</div>
+          <div>
+            <strong>GoldenPass Panoramic Express — Book Ahead</strong>
+            <em>Operated by MOB/BLS. Panoramic car surcharge ~CHF 10–15. Reserve seats — fills up on summer weekends. Swiss Travel Pass covers the base fare.</em>
+            <br/><a href="https://www.gpx.swiss/en/" target="_blank">gpx.swiss</a> &nbsp;·&nbsp; <a href="https://www.mob.ch/en/pages/book-gpp-tickets-and-seats" target="_blank">Reserve seats at mob.ch</a> &nbsp;·&nbsp; <a href="https://www.swiss-pass.ch/" target="_blank">Swiss Travel Pass</a>
+          </div>
+        </div>
+        <div class="accom-row">
+          <div class="bed-icon">🛏</div>
+          <div>
+            <a href="https://www.cityhostel.ch/en/" target="_blank"><strong>City Hostel Geneva</strong></a> — Rue Ferrier 2<br/>
+            <span>Clean, central, dorms from ~CHF 38/night. 10-min walk from the lake and Old Town. Alternatively: <a href="https://genevahostel.ch/en/" target="_blank"><strong>Auberge de Jeunesse</strong></a> (official HI hostel), very affordable for groups.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- DAY 6 · OPTION B: Bern sights → Geneva -->
+      <div id="d6-b" class="day-tab-pane">
+        <ul class="schedule">
+          <li><span class="time">9:00 AM</span><span class="desc">Breakfast at the hostel or a bakery on Kramgasse. All three main sights are within a 10-minute walk of each other.</span></li>
+          <li><span class="time">9:00 AM</span><span class="desc">🕰 <strong>Zytglogge</strong> (Clock Tower) — Bern's 13th-century astronomical clock. The mechanical show runs at <strong>4 minutes past every hour</strong> — position yourself on Kramgasse by :00 for a good spot. Free to watch from outside; tower tours available (~CHF 20 at Bern Tourism).</span></li>
+          <li><span class="time">10:00 AM</span><span class="desc">⛪ <strong>Bern Minster</strong> (Cathedral) — the tallest church in Switzerland. Climb the 344-step tower (~CHF 5) for a panoramic view over the Aare river bend and the Alps. The Gothic portal's painted Last Judgment is extraordinary up close. <a href="https://www.youtube.com/results?search_query=bern+minster+cathedral+tower+switzerland" target="_blank" class="yt-btn">▶ Watch</a></span></li>
+          <li><span class="time">11:15 AM</span><span class="desc">🐻 <strong>BärenPark</strong> (Bear Park) — free, 10-min walk from the Minster on the Aare riverbank. Bern's bears have lived here since 1513. Mid-morning is when they're most active. The Nydeggbrücke bridge above gives a great view over the Old Town loop.</span></li>
+          <li><span class="time">12:00 PM</span><span class="desc">Optional: 15-min uphill walk to the <strong>Rosengarten</strong> (Rose Garden) — free, and one of the best panoramas of Bern's Old Town above the Aare bend. Worth it if the weather is clear.</span></li>
+          <li><span class="time">1:00 PM</span><span class="desc">Lunch and check out of hostel. Store bags at Bern HB left-luggage lockers if checking out before the train.</span></li>
+          <li><span class="time">2:00 PM</span><span class="desc"><strong>Train: Bern → Geneva</strong> (~1h45min, direct IC via Lausanne). The final stretch from Lausanne follows the northern shore of Lake Geneva — the <strong>Lavaux UNESCO vineyard terraces</strong> cascade down to the water. Not the GoldenPass, but genuinely beautiful.</span></li>
+          <li><span class="time">3:45 PM</span><span class="desc">Arrive <strong>Geneva Cornavin</strong>. Check into hostel. Long afternoon free — Jet d'Eau, lake promenade, or just settle in early.</span></li>
+        </ul>
+        <div class="tip-box">
+          <strong>🔄 Trade-off vs. Option A:</strong> This route skips the GoldenPass Express — one of Europe's finest scenic train rides. If spectacular Alpine rail is the priority for your group, Option A is the call. If landmarks and a proper city morning matter more, Bern delivers: the three sights are compact, excellent, and done before noon.<br/><br/>
+          <strong>🕰 Zytglogge tip:</strong> The show runs at :04 past the hour. The 10 AM and 11 AM shows are the least crowded. Be on Kramgasse a few minutes before the hour to claim a good viewing spot.
+        </div>
+        <div class="train-banner">
+          <div class="icon">🏛</div>
+          <div>
+            <strong>Bern → Geneva · Direct IC Train</strong>
+            <em>~1h45min, runs every 30 min from Bern HB. The Lausanne–Geneva stretch hugs the lake with views of Lavaux vineyards (UNESCO). Swiss Travel Pass valid.</em>
+            <br/><a href="https://www.sbb.ch/en" target="_blank">Book at sbb.ch</a>
+          </div>
+        </div>
+        <div class="accom-row">
+          <div class="bed-icon">🛏</div>
+          <div>
+            <a href="https://www.cityhostel.ch/en/" target="_blank"><strong>City Hostel Geneva</strong></a> — Rue Ferrier 2<br/>
+            <span>Same as Option A. Arriving ~3:45 PM gives you a long first evening in Geneva.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DAY 7 -->
+  <div class="day-card">
+    <div class="day-header">
+      <div class="day-number"><span class="num">7</span><span>Sat</span></div>
+      <div class="day-title-block">
+        <h2>Geneva Full Day & Fly Home</h2>
+        <div class="subtitle">June 13 · Switzerland · International City, Lake & Departure</div>
+      </div>
+      <div class="day-tag">🇨🇭 Geneva</div>
+    </div>
+    <div class="day-body">
+      <ul class="schedule">
+        <li><span class="time">Morning</span><span class="desc"><strong>Jet d'Eau</strong> — the iconic 140m water jet on the lake. Free, photogenic, best in morning light. Walk the lakefront quays to the <strong>English Garden</strong> and its famous floral clock.</span></li>
+        <li><span class="time">10:30 AM</span><span class="desc"><strong>Old Town (Vieille Ville)</strong> — climb to St. Peter's Cathedral (rooftop views, free), explore Place du Bourg-de-Four (Geneva's oldest square), browse the antiquarian bookshops and boutiques.</span></li>
+        <li><span class="time">1:00 PM</span><span class="desc">Lunch in the Pâquis neighborhood — Geneva's melting pot, cheap international food, lots of options under CHF 20. Or grab a crêpe on the waterfront.</span></li>
+        <li><span class="time">3:00 PM</span><span class="desc"><strong>Optional:</strong> <strong>Palais des Nations</strong> (UN European HQ, guided tours CHF 15, book ahead) or <a href="https://visit.cern/families-individual-visitors" target="_blank"><strong>CERN visitor center</strong></a> (~5km by tram, free, fascinating). Or a lake swimming pontoon if the weather is right.</span></li>
+        <li><span class="time" id="day7-dinner">6:20 PM</span><span class="desc"><strong>Final dinner</strong> — splurge or keep it simple. The Pâquis and Eaux-Vives neighborhoods have excellent mid-range restaurants. Toast the trip. Wrap up by <span id="day7-dinner-wrap">6:50 PM</span>.</span></li>
+        <li><span class="time" id="day7-leave">7:20 PM</span><span class="desc">Check out of hostel (or retrieve stored luggage). Head to <strong>Geneva Cornavin station</strong>.</span></li>
+        <li><span class="time" id="day7-train">7:35 PM</span><span class="desc"><strong>Train: Geneva Cornavin → Geneva Airport (GVA)</strong> — direct, 6 minutes, departs every 10–15 min. Arrive airport by <span id="day7-airport-desc">7:45 PM</span>.</span></li>
+        <li><span class="time" id="day7-airport">7:45 PM</span><span class="desc">At <strong>Geneva Airport (GVA)</strong> — 2 hrs before your <span id="day7-depart-ref">9:45 PM</span> departure. Check in, security, boarding.</span></li>
+        <li><span class="time" id="day7-depart">9:45 PM</span><span class="desc">✈ <strong>Depart GVA → Boston Logan (BOS)</strong>. Safe travels!</span></li>
+      </ul>
+      <div class="tip-box"><strong>Free tip:</strong> The Yellow Mouettes (small ferry boats) cross the lake every few minutes and are part of the public transit system — free with a hotel/hostel guest card, and a lovely 4-minute ride.<br/><br/><strong>✈ Departure reminder:</strong> Your flight is 9:45 PM from GVA. The Cornavin–Airport train takes 6 minutes and runs constantly. Leave the hostel no later than <span id="day7-tip-leave">7:20 PM</span> to be at the airport by <span id="day7-tip-airport">7:45 PM</span> — 2 hrs before departure for international check-in.</div>
+      <div class="accom-row">
+        <div class="bed-icon">🛏</div>
+        <div><a href="https://www.cityhostel.ch/en/" target="_blank"><strong>City Hostel Geneva</strong></a> — Final Night (June 12→13)<br/><span>Check out June 13. Ask about luggage storage if checking out early. GVA airport is 6 min by train from Geneva Cornavin (Line 1 direct).</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LOGISTICS ===== -->
+  <div class="logistics">
+    <div class="section-title">Practical Info & Tips</div>
+    <div class="logistics-grid">
+
+      <div class="log-card" style="grid-column: 1 / -1; background: #f0f7f2; border-color: #c5dfc9;">
+        <h3>✈ Your Flights <span style="font-weight:400;font-size:0.72rem;color:#aaa;letter-spacing:0;text-transform:none;margin-left:6px;">· 2-hr airport buffer applied</span></h3>
+
+        <div class="flight-row">
+          <div class="flight-row-label">
+            <strong>Outbound · Sat June 6</strong>
+            Boston Logan (BOS) → Milan Malpensa (MXP)
+          </div>
+          <div class="flight-controls">
+            <label for="out-depart-input">Departs</label>
+            <input type="time" id="out-depart-input" value="23:00" class="flight-time-input" oninput="updateFlightTimes()" />
+            <div class="flight-airport-by">At BOS by <strong id="out-airport-by">9:00 PM</strong></div>
+          </div>
+        </div>
+
+        <div class="flight-row">
+          <div class="flight-row-label">
+            <strong>Return · Sat June 13</strong>
+            Geneva (GVA) → Boston Logan (BOS)
+          </div>
+          <div class="flight-controls">
+            <label for="ret-depart-input">Departs</label>
+            <input type="time" id="ret-depart-input" value="21:45" class="flight-time-input" oninput="updateFlightTimes()" />
+            <div class="flight-airport-by">At GVA by <strong id="ret-airport-by">7:45 PM</strong></div>
+          </div>
+        </div>
+
+        <ul class="flight-sublist">
+          <li>Outbound arrival: ~1:30–2:00 PM CET (Sun June 7) · Malpensa Express to Milano Centrale ~40 min, €13</li>
+          <li>GVA airport train: Geneva Cornavin → airport, 6 min, runs every 10–15 min</li>
+        </ul>
+      </div>
+
+      <div class="log-card">
+        <h3>🚂 Rail Passes</h3>
+        <ul>
+          <li>Swiss Travel Pass: 3 consecutive days ~CHF 232 (2nd class) — covers GoldenPass, Centovalli, BLS, regional buses, lake boats</li>
+          <li>Centovalli Railway: check if your pass includes it (some don't — verify at sbb.ch)</li>
+          <li>Milan–Locarno and Domodossola legs: buy as point-to-point (Trenitalia/SBB)</li>
+          <li>Book GoldenPass panoramic seat reservation separately (~CHF 15)</li>
+        </ul>
+      </div>
+
+      <div class="log-card">
+        <h3>💰 Budget Estimate</h3>
+        <ul>
+          <li>Accommodation: ~€25–40/night (hostels) or ~€60–90/night (budget hotels)</li>
+          <li>Food: ~€25–40/day (mix of self-catering + restaurants)</li>
+          <li>Transport (Swiss legs): ~CHF 50–80/day depending on rail pass</li>
+          <li>Activities (gondolas, museums): ~€15–30/day</li>
+          <li>Rough total: ~$150–200/person for the full trip, excluding flights</li>
+        </ul>
+      </div>
+
+      <div class="log-card">
+        <h3>🏊 Bern Aare Float</h3>
+        <ul>
+          <li>Best mid-June through August when water levels are manageable</li>
+          <li>Entry point: Marzili lido (free). Float ~1.5 km to Schönausteg or Schwellenmätteli</li>
+          <li>Bring a waterproof dry bag — rental bags available at lido</li>
+          <li>Current is gentle but cold; wear swimming shoes if you have them</li>
+          <li>Lido has changing rooms, lockers, and a café</li>
+          <li>Bern to Interlaken: 50 min train, very frequent</li>
+        </ul>
+      </div>
+
+      <div class="log-card">
+        <h3>🏰 Thun Stopover</h3>
+        <ul>
+          <li>Thun is 20 min from Interlaken and 20 min from Bern by train</li>
+          <li>Old Town arcades, lake promenade, and castle make it a great 1–2 hr stop</li>
+          <li>Thun Castle (Schloss Thun): CHF 8, panoramic views of the Alps and lake</li>
+          <li>Lakefront paddleboat rental (~CHF 20/hr) is fun as a group</li>
+          <li>BLS lake boat from Thun to Interlaken runs in summer (~1h 50min, scenic)</li>
+        </ul>
+      </div>
+
+      <div class="log-card">
+        <h3>🏔 Hiking & Walking Notes</h3>
+        <ul>
+          <li>Lake Oeschinen gondola runs mid-May through Oct — confirm at <a href="https://www.oeschinensee.ch/en/" target="_blank">oeschinensee.ch</a></li>
+          <li>Bring layers even in July — it's 1,500m+ at the lake</li>
+          <li>Sturdy trail shoes for Oeschinen; trainers fine for Lauterbrunnen valley floor</li>
+          <li>Lauterbrunnen valley walk to Stechelberg is completely flat — good for all fitness levels</li>
+          <li><a href="https://www.truemmelbach.ch/en/" target="_blank">Trümmelbach Falls</a>: CHF 14pp, inside the mountain, open May–Nov</li>
+          <li>Download SwitzerlandMobility app for offline trail maps</li>
+        </ul>
+      </div>
+
+      <div class="log-card">
+        <h3>🛏 Accommodation Tips</h3>
+        <ul>
+          <li>Book all hostels 6–8 weeks ahead for July/August — Switzerland fills up fast</li>
+          <li>KISC Kandersteg: book at kisc.ch, very popular with groups</li>
+          <li>For 6 people, ask about private rooms — sometimes cheaper than 6 dorm beds</li>
+          <li>Milan: Ostello Bello fills weeks out in summer</li>
+        </ul>
+      </div>
+
+      <div class="log-card">
+        <h3>📋 Booking Order</h3>
+        <ul>
+          <li>1. Flights (Milan in / Geneva out)</li>
+          <li>2. KISC Kandersteg (fills fastest)</li>
+          <li>3. Milan & Geneva hostels</li>
+          <li>4. Interlaken hostel</li>
+          <li>5. Last Supper tickets (Milan) — book 2+ months ahead</li>
+          <li>6. Rail passes and GoldenPass seat reservations</li>
+        </ul>
+      </div>
+
+      <div class="log-card">
+        <h3>📱 Useful Apps & Sites</h3>
+        <ul>
+          <li><a href="https://www.sbb.ch/en" target="_blank">sbb.ch</a> — Swiss rail schedules and tickets</li>
+          <li><a href="https://www.trenitalia.com/en.html" target="_blank">trenitalia.com</a> — Italian trains</li>
+          <li><a href="https://www.oeschinensee.ch/en/" target="_blank">oeschinensee.ch</a> — gondola info and booking</li>
+          <li><a href="https://www.gpx.swiss/en/" target="_blank">gpx.swiss</a> / <a href="https://www.mob.ch/en/pages/book-gpp-tickets-and-seats" target="_blank">mob.ch</a> — GoldenPass</li>
+          <li><a href="https://www.swiss-pass.ch/" target="_blank">swiss-pass.ch</a> — Swiss Travel Pass</li>
+          <li>SwitzerlandMobility app — offline hiking maps</li>
+          <li>ATM Milano app — Milan transit</li>
+        </ul>
+      </div>
+
+      <div class="log-card" style="grid-column: 1 / -1;">
+        <h3>🎬 Watch Before You Go</h3>
+        <div class="links-grid">
+          <a href="https://www.youtube.com/results?search_query=oeschinensee+lake+hike+kandersteg" target="_blank" class="yt">▶ Oeschinensee Hike</a>
+          <a href="https://www.youtube.com/results?search_query=oeschinensee+rodelbahn+mountain+coaster+kandersteg" target="_blank" class="yt">▶ Mountain Coaster (Rodelbahn)</a>
+          <a href="https://www.youtube.com/results?search_query=centovalli+railway+scenic+train+locarno+domodossola" target="_blank" class="yt">▶ Centovalli Railway</a>
+          <a href="https://www.youtube.com/results?search_query=goldenpass+express+panoramic+train+switzerland" target="_blank" class="yt">▶ GoldenPass Express</a>
+          <a href="https://www.youtube.com/results?search_query=lauterbrunnen+valley+switzerland+waterfalls" target="_blank" class="yt">▶ Lauterbrunnen Valley</a>
+          <a href="https://www.youtube.com/results?search_query=trummelbach+falls+inside+mountain+switzerland" target="_blank" class="yt">▶ Trümmelbach Falls</a>
+          <a href="https://www.youtube.com/results?search_query=bern+aare+river+float+swimming+switzerland" target="_blank" class="yt">▶ Bern Aare Float</a>
+          <a href="https://www.youtube.com/results?search_query=kandersteg+switzerland+travel+guide" target="_blank" class="yt">▶ Kandersteg Travel Guide</a>
+          <a href="https://www.youtube.com/results?search_query=milan+italy+travel+guide+highlights" target="_blank" class="yt">▶ Milan City Guide</a>
+          <a href="https://www.youtube.com/results?search_query=montreux+chateau+de+chillon+switzerland" target="_blank" class="yt">▶ Château de Chillon</a>
+        </div>
+      </div>
+
+      <div class="log-card" style="grid-column: 1 / -1;">
+        <h3>🔗 All Booking Links</h3>
+        <div class="links-grid">
+          <a href="https://cenacolovinciano.org/en/" target="_blank">Last Supper Milan</a>
+          <a href="https://www.oeschinensee.ch/en/" target="_blank">Oeschinensee Gondola + Coaster</a>
+          <a href="https://www.gpx.swiss/en/" target="_blank">GoldenPass Express</a>
+          <a href="https://www.mob.ch/en/pages/book-gpp-tickets-and-seats" target="_blank">GoldenPass Seat Reservation</a>
+          <a href="https://www.vigezzinacentovalli.com/en/" target="_blank">Centovalli Railway</a>
+          <a href="https://www.sbb.ch/en" target="_blank">SBB Swiss Rail</a>
+          <a href="https://www.trenitalia.com/en.html" target="_blank">Trenitalia (Italy)</a>
+          <a href="https://www.swiss-pass.ch/" target="_blank">Swiss Travel Pass</a>
+          <a href="https://www.truemmelbach.ch/en/" target="_blank">Trümmelbach Falls</a>
+          <a href="https://www.chillon.ch/en/" target="_blank">Château de Chillon</a>
+          <a href="https://schlossthun.ch/en/" target="_blank">Thun Castle</a>
+          <a href="https://visit.cern/families-individual-visitors" target="_blank">CERN Visitor Booking</a>
+          <a href="https://www.booking.com/hotel/it/ostello-bello-grande.html" target="_blank">Ostello Bello Grande (Milan)</a>
+          <a href="https://www.kisc.ch/booking" target="_blank">KISC Kandersteg</a>
+          <a href="https://www.alfasoleil.ch" target="_blank">Hotel Alfa Soleil (Kandersteg)</a>
+          <a href="https://www.booking.com/hotel/ch/backpackers-villa-sonnenhof.html" target="_blank">Villa Sonnenhof (Interlaken)</a>
+          <a href="https://happy-inn.com/en/hostel/" target="_blank">Happy Inn Lodge (Interlaken)</a>
+          <a href="https://www.booking.com/hotel/ch/bern-backpackers-glocke.html" target="_blank">Bern Backpackers Hotel Glocke</a>
+          <a href="https://www.cityhostel.ch/en/" target="_blank">City Hostel Geneva</a>
+          <a href="https://genevahostel.ch/en/" target="_blank">Auberge de Jeunesse Geneva</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  Itinerary prepared for 6 travelers · Milan → Kandersteg → Geneva · June 7–13, 2026<br/>
+  Prices in CHF and EUR are approximate — verify current rates before booking
+</footer>
+
+<script>
+  function updateFlightTimes() {
+    function toMins(val) { var p = val.split(':'); return +p[0] * 60 + +p[1]; }
+    function fmt(m) {
+      m = ((m % 1440) + 1440) % 1440;
+      var h = Math.floor(m / 60), min = m % 60;
+      return (h % 12 || 12) + ':' + (min < 10 ? '0' : '') + min + ' ' + (h >= 12 ? 'PM' : 'AM');
+    }
+    function set(id, val) { var el = document.getElementById(id); if (el) el.textContent = val; }
+
+    var outVal = document.getElementById('out-depart-input').value;
+    if (outVal) {
+      set('out-airport-by', fmt(toMins(outVal) - 120));
+    }
+
+    var retVal = document.getElementById('ret-depart-input').value;
+    if (retVal) {
+      var dep         = toMins(retVal);
+      var airportBy   = dep - 120;
+      var trainDepart = airportBy - 10;
+      var leaveHostel = trainDepart - 15;
+      set('ret-airport-by',    fmt(airportBy));
+      set('day7-dinner',       fmt(leaveHostel - 60));
+      set('day7-dinner-wrap',  fmt(leaveHostel - 30));
+      set('day7-leave',        fmt(leaveHostel));
+      set('day7-train',        fmt(trainDepart));
+      set('day7-airport-desc', fmt(airportBy));
+      set('day7-airport',      fmt(airportBy));
+      set('day7-depart-ref',   fmt(dep));
+      set('day7-depart',       fmt(dep));
+      set('day7-tip-leave',    fmt(leaveHostel));
+      set('day7-tip-airport',  fmt(airportBy));
+    }
+  }
+
+  function switchTab(day, tab, btn) {
+    // Activate the chosen pane
+    document.querySelectorAll('[id^="' + day + '-"]').forEach(function(p) { p.classList.remove('active'); });
+    document.getElementById(day + '-' + tab).classList.add('active');
+
+    // Update buttons within this day
+    btn.closest('.day-tabs').querySelectorAll('.day-tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    btn.classList.add('active');
+
+    // Sync the linked day (d5 <-> d6)
+    var pair = { d5: 'd6', d6: 'd5' };
+    var other = pair[day];
+    if (other) {
+      var otherPane = document.getElementById(other + '-' + tab);
+      if (otherPane) {
+        document.querySelectorAll('[id^="' + other + '-"]').forEach(function(p) { p.classList.remove('active'); });
+        otherPane.classList.add('active');
+        otherPane.closest('.day-body').querySelectorAll('.day-tab-btn').forEach(function(b) {
+          b.classList.toggle('active', b.dataset.tab === tab);
+        });
+      }
+    }
+  }
+
+  function calculate() {
+    const flight = parseFloat(document.getElementById('flightCost').value);
+    const hasFlight = !isNaN(flight) && flight > 0;
+
+    const milan       = parseFloat(document.querySelector('input[name="milan"]:checked').value)       * 2;
+    const kandersteg  = parseFloat(document.querySelector('input[name="kandersteg"]:checked').value)  * 2;
+    const interlaken  = parseFloat(document.querySelector('input[name="interlaken"]:checked').value)  * 1;
+    const geneva      = parseFloat(document.querySelector('input[name="geneva"]:checked').value)      * 2;
+    const accom       = milan + kandersteg + interlaken + geneva;
+
+    const foodRate    = parseFloat(document.querySelector('input[name="food"]:checked').value);
+    const food        = foodRate * 7;
+
+    const transport   = parseFloat(document.querySelector('input[name="transport"]:checked').value);
+    const activities  = parseFloat(document.querySelector('input[name="activities"]:checked').value);
+
+    const flightAmt   = hasFlight ? flight : 0;
+    const total       = flightAmt + accom + food + transport + activities;
+    const group       = total * 6;
+
+    document.getElementById('r-flights').textContent    = hasFlight ? '$' + flight.toLocaleString() : '—';
+    document.getElementById('r-accom').textContent      = '$' + Math.round(accom).toLocaleString();
+    document.getElementById('r-food').textContent       = '$' + Math.round(food).toLocaleString();
+    document.getElementById('r-transport').textContent  = '$' + transport.toLocaleString();
+    document.getElementById('r-activities').textContent = '$' + activities.toLocaleString();
+    document.getElementById('r-total').textContent      = '$' + Math.round(total).toLocaleString();
+    document.getElementById('r-group').textContent      = '$' + Math.round(group).toLocaleString();
+  }
+
+  function toggleEstimator() {
+    const panel   = document.getElementById('estimatorPanel');
+    const overlay = document.getElementById('estOverlay');
+    const isOpen  = panel.classList.toggle('open');
+    overlay.classList.toggle('active', isOpen);
+  }
+
+  // Run on load
+  calculate();
+  updateFlightTimes();
+</script>
+</body>
+</html>
